@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ vehicle.name }} - Health Status</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f4f6f8; }
+        .status { padding: 6px 12px; border-radius: 5px; font-weight: bold; color: white; display: inline-block; }
+        .Normal { background: #27ae60; }
+        .Warning { background: #f39c12; }
+        .Critical { background: #c0392b; }
+        .No.Data { background: #7f8c8d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        th { background: #2c3e50; color: white; }
+        a { color: #2980b9; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'home' %}">&larr; Back to Dashboard</a>
+    <h1>{{ vehicle.name }} ({{ vehicle.reg_number }})</h1>
+    <p>Current Status: <span class="status {{ status|cut:' ' }}">{{ status }}</span></p>
+
+    <table>
+        <tr>
+            <th>Time</th><th>Engine Temp (&deg;C)</th><th>Fuel (%)</th><th>Battery (V)</th><th>Tyre Pressure (PSI)</th><th>Speed (km/h)</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.timestamp }}</td>
+            <td>{{ r.engine_temp }}</td>
+            <td>{{ r.fuel_level }}</td>
+            <td>{{ r.battery_voltage }}</td>
+            <td>{{ r.tyre_pressure }}</td>
+            <td>{{ r.speed }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No data recorded yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

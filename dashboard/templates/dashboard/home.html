@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Health Dashboard</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f4f6f8; }
+        h1 { color: #2c3e50; }
+        .card { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        a { text-decoration: none; color: #2980b9; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Smart Vehicle Health Monitoring Dashboard</h1>
+    {% for vehicle in vehicles %}
+    <div class="card">
+        <a href="{% url 'vehicle_detail' vehicle.id %}">{{ vehicle.name }} - {{ vehicle.reg_number }}</a>
+    </div>
+    {% empty %}
+    <p>No vehicles added yet. Add some from the admin panel (/admin/).</p>
+    {% endfor %}
+</body>
+</html>
